@@ -3,6 +3,7 @@ import Cookies from 'js-cookie';
 import { useRecoilState } from 'recoil';
 import { Dropdown, ThemeContext } from '@librechat/client';
 import ArchivedChats from './ArchivedChats';
+import ColorPicker from './ColorPicker';
 import ToggleSwitch from '../ToggleSwitch';
 import { useLocalize } from '~/hooks';
 import store from '~/store';
@@ -151,7 +152,7 @@ export const LangSelector = ({
 };
 
 function General() {
-  const { theme, setTheme } = useContext(ThemeContext);
+  const { theme, setTheme, themeRGB, setThemeRGB } = useContext(ThemeContext);
 
   const [langcode, setLangcode] = useRecoilState(store.lang);
 
@@ -178,10 +179,43 @@ function General() {
     [setLangcode],
   );
 
+  const handleThemeRGBChange = useCallback(
+    (key: string, value: string) => {
+      setThemeRGB({ ...themeRGB, [key]: value });
+    },
+    [themeRGB, setThemeRGB],
+  );
+
+  const handleThemeRGBReset = useCallback(
+    (key: string) => {
+      if (!themeRGB) return;
+      const newThemeRGB = { ...themeRGB };
+      delete newThemeRGB[key as keyof typeof newThemeRGB];
+      setThemeRGB(Object.keys(newThemeRGB).length > 0 ? newThemeRGB : undefined);
+    },
+    [themeRGB, setThemeRGB],
+  );
+
   return (
     <div className="flex flex-col gap-3 p-1 text-sm text-text-primary">
       <div className="pb-3">
         <ThemeSelector theme={theme} onChange={changeTheme} />
+      </div>
+      <div className="pb-3">
+        <ColorPicker
+          label="Background Color"
+          value={themeRGB?.['rgb-background']}
+          onChange={(val) => handleThemeRGBChange('rgb-background', val)}
+          onReset={() => handleThemeRGBReset('rgb-background')}
+        />
+      </div>
+      <div className="pb-3">
+        <ColorPicker
+          label="Text Color"
+          value={themeRGB?.['rgb-text-primary']}
+          onChange={(val) => handleThemeRGBChange('rgb-text-primary', val)}
+          onReset={() => handleThemeRGBReset('rgb-text-primary')}
+        />
       </div>
       <div className="pb-3">
         <LangSelector langcode={langcode} onChange={changeLang} />
