@@ -31,6 +31,7 @@ function mapTheme(rgb: IThemeRGB): Partial<IThemeVariables> {
     'rgb-text-secondary-alt': '--text-secondary-alt',
     'rgb-text-tertiary': '--text-tertiary',
     'rgb-text-warning': '--text-warning',
+    'rgb-text-chat': '--text-chat',
     'rgb-ring-primary': '--ring-primary',
     'rgb-header-primary': '--header-primary',
     'rgb-header-hover': '--header-hover',

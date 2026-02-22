@@ -93,6 +93,7 @@ module.exports = {
         'text-tertiary': 'var(--text-tertiary)',
         'text-warning': 'var(--text-warning)',
         'text-destructive': 'var(--text-destructive)',
+        'text-chat': 'var(--text-chat)',
         'ring-primary': 'var(--ring-primary)',
         'header-primary': 'var(--header-primary)',
         'header-hover': 'var(--header-hover)',

@@ -66,6 +66,7 @@ html {
   --brand-purple: #ab68ff;
   --presentation: var(--white);
   --text-primary: var(--gray-800);
+  --text-chat: var(--text-primary);
   --text-secondary: var(--gray-600);
   --text-secondary-alt: var(--gray-500);
   --text-tertiary: var(--gray-500);
@@ -129,6 +130,7 @@ html {
   --brand-purple: #ab68ff;
   --presentation: var(--gray-800);
   --text-primary: var(--gray-100);
+  --text-chat: var(--text-primary);
   --text-secondary: var(--gray-300);
   --text-secondary-alt: var(--gray-400);
   --text-tertiary: var(--gray-500);
@@ -215,6 +217,27 @@ html {
   color: #171717;
   color: var(--text-primary);
 }
+
+.prose {
+  --tw-prose-body: var(--text-chat, var(--text-primary));
+  --tw-prose-headings: var(--text-chat, var(--text-primary));
+  --tw-prose-lead: var(--text-chat, var(--text-primary));
+  --tw-prose-links: var(--text-chat, var(--text-primary));
+  --tw-prose-bold: var(--text-chat, var(--text-primary));
+  --tw-prose-counters: var(--text-chat, var(--text-primary));
+  --tw-prose-bullets: var(--text-chat, var(--text-primary));
+  --tw-prose-hr: var(--text-chat, var(--text-primary));
+  --tw-prose-quotes: var(--text-chat, var(--text-primary));
+  --tw-prose-quote-borders: var(--text-chat, var(--text-primary));
+  --tw-prose-captions: var(--text-chat, var(--text-primary));
+  --tw-prose-code: var(--text-chat, var(--text-primary));
+  --tw-prose-pre-code: var(--text-chat, var(--text-primary));
+  --tw-prose-pre-bg: var(--text-chat, var(--text-primary));
+  --tw-prose-th-borders: var(--text-chat, var(--text-primary));
+  --tw-prose-td-borders: var(--text-chat, var(--text-primary));
+  color: var(--text-chat, var(--text-primary));
+}
+
 .text-token-text-secondary {
   color: #565869;
   color: var(--text-secondary);

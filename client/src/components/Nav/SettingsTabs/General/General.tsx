@@ -204,17 +204,25 @@ function General() {
       <div className="pb-3">
         <ColorPicker
           label="Background Color"
-          value={themeRGB?.['rgb-background']}
-          onChange={(val) => handleThemeRGBChange('rgb-background', val)}
-          onReset={() => handleThemeRGBReset('rgb-background')}
+          value={themeRGB?.['rgb-presentation']}
+          onChange={(val) => handleThemeRGBChange('rgb-presentation', val)}
+          onReset={() => handleThemeRGBReset('rgb-presentation')}
         />
       </div>
       <div className="pb-3">
         <ColorPicker
-          label="Text Color"
+          label="Title & Misc Text Color"
           value={themeRGB?.['rgb-text-primary']}
           onChange={(val) => handleThemeRGBChange('rgb-text-primary', val)}
           onReset={() => handleThemeRGBReset('rgb-text-primary')}
+        />
+      </div>
+      <div className="pb-3">
+        <ColorPicker
+          label="Chat Text Color"
+          value={themeRGB?.['rgb-text-chat']}
+          onChange={(val) => handleThemeRGBChange('rgb-text-chat', val)}
+          onReset={() => handleThemeRGBReset('rgb-text-chat')}
         />
       </div>
       <div className="pb-3">

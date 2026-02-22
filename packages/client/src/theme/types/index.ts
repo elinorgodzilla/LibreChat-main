@@ -9,6 +9,7 @@ export interface IThemeRGB {
   'rgb-text-secondary-alt'?: string;
   'rgb-text-tertiary'?: string;
   'rgb-text-warning'?: string;
+  'rgb-text-chat'?: string;
 
   // Ring colors
   'rgb-ring-primary'?: string;
@@ -78,6 +79,7 @@ export interface IThemeVariables {
   '--text-secondary-alt': string;
   '--text-tertiary': string;
   '--text-warning': string;
+  '--text-chat': string;
   '--ring-primary': string;
   '--header-primary': string;
   '--header-hover': string;
@@ -135,6 +137,7 @@ export interface IThemeColors {
   'text-secondary-alt'?: string;
   'text-tertiary'?: string;
   'text-warning'?: string;
+  'text-chat'?: string;
   'ring-primary'?: string;
   'header-primary'?: string;
   'header-hover'?: string;
