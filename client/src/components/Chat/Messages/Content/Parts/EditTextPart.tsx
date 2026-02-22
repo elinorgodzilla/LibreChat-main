@@ -1,7 +1,7 @@
 import { useRef, useEffect, useCallback, useMemo } from 'react';
 import { useRecoilValue } from 'recoil';
 import { useForm } from 'react-hook-form';
-import { TextareaAutosize } from '@librechat/client';
+import { TextareaAutosize, TooltipAnchor } from '@librechat/client';
 import { ContentTypes } from 'librechat-data-provider';
 import { Lightbulb, MessageSquare } from 'lucide-react';
 import { useUpdateMessageContentMutation } from 'librechat-data-provider/react-query';
@@ -66,15 +66,15 @@ const EditTextPart = ({
     const editedContent =
       part.type === ContentTypes.THINK
         ? {
-            index,
-            type: ContentTypes.THINK as const,
-            [ContentTypes.THINK]: data.text,
-          }
+          index,
+          type: ContentTypes.THINK as const,
+          [ContentTypes.THINK]: data.text,
+        }
         : {
-            index,
-            type: ContentTypes.TEXT as const,
-            [ContentTypes.TEXT]: data.text,
-          };
+          index,
+          type: ContentTypes.TEXT as const,
+          [ContentTypes.TEXT]: data.text,
+        };
 
     if (!parentMessage) {
       return;
@@ -121,9 +121,9 @@ const EditTextPart = ({
       messages.map((msg) =>
         msg.messageId === messageId
           ? {
-              ...msg,
-              content: updatedContent,
-            }
+            ...msg,
+            content: updatedContent,
+          }
           : msg,
       ),
     );
@@ -133,12 +133,20 @@ const EditTextPart = ({
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        handleSubmit(resubmitMessage)();
+      }
+      if (e.key.toLowerCase() === 's' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        handleSubmit(updateMessage)();
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         enterEdit(true);
       }
     },
-    [enterEdit],
+    [enterEdit, handleSubmit, resubmitMessage, updateMessage],
   );
 
   const { ref, ...registerProps } = register('text', {
@@ -187,24 +195,39 @@ const EditTextPart = ({
           dir={isRTL ? 'rtl' : 'ltr'}
         />
       </div>
-      <div className="mt-2 flex w-full justify-center text-center">
-        <button
-          className="btn btn-primary relative mr-2"
-          disabled={isSubmitting}
-          onClick={handleSubmit(resubmitMessage)}
-        >
-          {localize('com_ui_save_submit')}
-        </button>
-        <button
-          className="btn btn-secondary relative mr-2"
-          disabled={isSubmitting}
-          onClick={handleSubmit(updateMessage)}
-        >
-          {localize('com_ui_save')}
-        </button>
-        <button className="btn btn-neutral relative" onClick={() => enterEdit(true)}>
-          {localize('com_ui_cancel')}
-        </button>
+      <div className="mt-2 flex w-full justify-start text-left">
+        <TooltipAnchor
+          description="Ctrl + Enter / ⌘ + Enter"
+          render={
+            <button
+              className="btn btn-primary relative mr-2"
+              disabled={isSubmitting}
+              onClick={handleSubmit(resubmitMessage)}
+            >
+              {localize('com_ui_save_submit')}
+            </button>
+          }
+        />
+        <TooltipAnchor
+          description="Ctrl + S / ⌘ + S"
+          render={
+            <button
+              className="btn btn-secondary relative mr-2"
+              disabled={isSubmitting}
+              onClick={handleSubmit(updateMessage)}
+            >
+              {localize('com_ui_save')}
+            </button>
+          }
+        />
+        <TooltipAnchor
+          description="Esc"
+          render={
+            <button className="btn btn-neutral relative" onClick={() => enterEdit(true)}>
+              {localize('com_ui_cancel')}
+            </button>
+          }
+        />
       </div>
     </Container>
   );

@@ -110,9 +110,9 @@ const EditMessage = ({
         messages.map((msg) =>
           msg.messageId === messageId
             ? {
-                ...msg,
-                text: data.text,
-              }
+              ...msg,
+              text: data.text,
+            }
             : msg,
         ),
       );
@@ -136,7 +136,7 @@ const EditMessage = ({
         enterEdit(true);
       }
     },
-    [enterEdit],
+    [enterEdit, handleSubmit, resubmitMessage, updateMessage],
   );
 
   const { ref, ...registerProps } = register('text', {
@@ -184,7 +184,7 @@ const EditMessage = ({
           }
         />
         <TooltipAnchor
-          description="Shift + Enter"
+          description="Ctrl + S / ⌘ + S"
           render={
             <button
               ref={saveButtonRef}
