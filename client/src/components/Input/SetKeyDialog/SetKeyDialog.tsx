@@ -171,7 +171,7 @@ const SetKeyDialog = ({
   });
 
   const [userKey, setUserKey] = useState('');
-  const [expiresAtLabel, setExpiresAtLabel] = useState(EXPIRY.TWELVE_HOURS.label);
+  const [expiresAtLabel, setExpiresAtLabel] = useState(EXPIRY.NEVER.label);
   const { getExpiry, saveUserKey } = useUserKey(endpoint);
   const { showToast } = useToastContext();
   const localize = useLocalize();
@@ -287,8 +287,8 @@ const SetKeyDialog = ({
             {expiryTime === 'never'
               ? localize('com_endpoint_config_key_never_expires')
               : `${localize('com_endpoint_config_key_encryption')} ${new Date(
-                  expiryTime ?? 0,
-                ).toLocaleString()}`}
+                expiryTime ?? 0,
+              ).toLocaleString()}`}
           </small>
           <Dropdown
             label="Expires "
